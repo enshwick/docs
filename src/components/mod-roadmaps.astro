@@ -17,11 +17,9 @@ if (links.length === 0) {
 ---
 
 <ul>
-  {
-    links.map((link) => (
-      <li>
-        <a href={Translations.href(link.path, language)}>{link.label}</a>
-      </li>
-    ))
-  }
+  {links.map((link) => (
+    <li>
+      <a href={Translations.href(link.path, language)}>{link.label}</a>
+    </li>
+  ))}
 </ul>

@@ -24,30 +24,48 @@ const aims = /^([a-z-]+\/)?aims$/u.test(route.id);
 <div class="ew-bar">
   <div class="ew-bar__title">
     <SiteTitle />
-    <span class="ew-alpha" title={t('alpha.title')}>{t('alpha.mark')}</span>
+    <span class="ew-alpha" title={t('alpha.title')}>
+      {t('alpha.mark')}
+    </span>
   </div>
 
-<script>
-  import { LoadingLine } from '../scripts/loading-line.ts';
+  <script>
+    import { LoadingLine } from '../scripts/loading-line.ts';
 
-  LoadingLine.start();
-</script>
+    LoadingLine.start();
+  </script>
   <nav class="ew-bar__nav" aria-label={t('nav.main')}>
-    <a href={href('/start/first-modded-game/')} aria-current={area === 'players' && !aims ? 'true' : undefined}>
+    <a
+      href={href('/start/first-modded-game/')}
+      aria-current={area === 'players' && !aims ? 'true' : undefined}
+    >
       {t('topic.players')}
     </a>
-    <a href={href('/dev/')} aria-current={area === 'dev' && !coverage ? 'true' : undefined}>{t('topic.developers')}</a>
-    <a href={href('/dev/api-coverage/')} aria-current={coverage ? 'true' : undefined}>{t('nav.coverage')}</a>
-    <a href={href('/aims/')} aria-current={aims ? 'true' : undefined}>{t('nav.aims')}</a>
+    <a href={href('/dev/')} aria-current={area === 'dev' && !coverage ? 'true' : undefined}>
+      {t('topic.developers')}
+    </a>
+    <a href={href('/dev/api-coverage/')} aria-current={coverage ? 'true' : undefined}>
+      {t('nav.coverage')}
+    </a>
+    <a href={href('/aims/')} aria-current={aims ? 'true' : undefined}>
+      {t('nav.aims')}
+    </a>
   </nav>
   <div class="ew-bar__search">
     <Search />
   </div>
   <div class="ew-bar__out">
-    <a class="ew-bar__service" href={Links.site.github.toString()} aria-label="GitHub" title="GitHub">
+    <a
+      class="ew-bar__service"
+      href={Links.site.github.toString()}
+      aria-label="GitHub"
+      title="GitHub"
+    >
       <ServiceIcon service="github" />
     </a>
     <LanguageSelect language={language} />
-    <a class="ew-bar__download" href={Links.site.download.toString()}>{t('nav.download')}</a>
+    <a class="ew-bar__download" href={Links.site.download.toString()}>
+      {t('nav.download')}
+    </a>
   </div>
 </div>
