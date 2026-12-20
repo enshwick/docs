@@ -2,8 +2,8 @@
 import Default from '@astrojs/starlight/components/Head.astro';
 import { ClientRouter } from 'astro:transitions';
 
-import compat from '../generated/compatibility.json';
 import modLines from '../data/mods.json';
+import compat from '../generated/compatibility.json';
 import { Area } from '../site/area.ts';
 import { Coverage } from '../site/coverage.ts';
 import { FirstFonts } from '../site/first-fonts.ts';
@@ -24,7 +24,9 @@ const mod = /^([a-z-]+\/)?mods\/[a-z0-9-]+$/u.test(id);
 const lang = route.lang;
 const parsedLanguage = LanguageCode.parse(lang);
 const language = parsedLanguage.ok ? parsedLanguage.value : Languages.site.root;
-const home = ['/', ...Languages.site.others.map((code) => `/${code}/`)].includes(Astro.url.pathname);
+const home = ['/', ...Languages.site.others.map((code) => `/${code}/`)].includes(
+  Astro.url.pathname,
+);
 const data = Astro.site === undefined ? undefined : new StructuredData(Astro.site.href);
 const page = {
   path: Astro.url.pathname,
@@ -49,7 +51,13 @@ const nodes =
           // Starlight's sidebar entries carry more fields than the breadcrumbs read.
           ...data.article(page, route.sidebar as SidebarItem[], route.siteTitle),
           ...(Astro.url.pathname.endsWith(Coverage.page)
-            ? [data.dataset(page, Coverage.site.latest(route.lastUpdated).toISOString(), Coverage.data)]
+            ? [
+                data.dataset(
+                  page,
+                  Coverage.site.latest(route.lastUpdated).toISOString(),
+                  Coverage.data,
+                ),
+              ]
             : []),
         ];
 // The two faces every first screen sets, in the scripts the page's language needs, fetched early.
@@ -65,19 +73,28 @@ const ogImage =
 ---
 
 <Default />
-{fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+{fonts.map((href) => (
+  <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+))}
 <ClientRouter />
-{beacon !== undefined && <script is:inline defer src={WebAnalytics.script} data-cf-beacon={beacon}></script>}
+{beacon !== undefined && (
+  <script is:inline defer src={WebAnalytics.script} data-cf-beacon={beacon}></script>
+)}
 <meta name="ew-area" content={area.toString()} />
 {mod && <meta name="ew-mod" />}
 {ogImage !== undefined && <meta property="og:image" content={ogImage} />}
-{nodes.length > 0 && <script is:inline type="application/ld+json" set:html={StructuredData.script(nodes)} />}
+{nodes.length > 0 && (
+  <script is:inline type="application/ld+json" set:html={StructuredData.script(nodes)} />
+)}
 <script is:inline define:vars={{ area: area.toString(), mod }}>
   document.documentElement.dataset.area = area;
   if (mod) document.documentElement.dataset.mod = '';
 </script>
 <style is:inline set:html={ModLanguages.site.css}></style>
-<script is:inline define:vars={{ key: ModLanguageKeys.storageKey, fallback: ModLanguages.site.fallback }}>
+<script
+  is:inline
+  define:vars={{ key: ModLanguageKeys.storageKey, fallback: ModLanguages.site.fallback }}
+>
   // Before the body paints, so a block for another language never shows for a moment.
   let chosen = null;
 

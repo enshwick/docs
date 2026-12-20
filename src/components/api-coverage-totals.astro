@@ -20,12 +20,10 @@ const totals = [
 ---
 
 <ul>
-  {
-    totals.map(({ label, count, rest }) => (
-      <li>
-        {label}: <strong>{count}</strong> {rest}
-      </li>
-    ))
-  }
+  {totals.map(({ label, count, rest }) => (
+    <li>
+      {label}: <strong>{count}</strong> {rest}
+    </li>
+  ))}
 </ul>
 <p>{t('coverage.total.grows')}</p>

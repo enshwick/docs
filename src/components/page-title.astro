@@ -32,31 +32,29 @@ const area = language.equals(Languages.site.root) ? '' : `/${language}`;
 const chapter = `${base}${area}/dev/stability/`;
 ---
 
-{
-  !front && (
-    <>
-      {error !== undefined && (
-        <p class="ew-error-code">
-          <span>{t('error.code')}</span> <code>{error.code}</code>
-        </p>
-      )}
-      <Default />
-      {badge !== undefined && (
-        <p class="ew-stability">
-          <a
-            class:list={['ew-stability__badge', `ew-stability__badge--${badge.level}`]}
-            href={chapter}
-            title={Texts.site.fill(
-              `stability.${badge.level}.title`,
-              { count: badge.unstable.length },
-              language,
-            )}
-          >
-            {t(`stability.${badge.level}`)}
-          </a>
-        </p>
-      )}
-      {mod !== undefined && <ModCard mod={mod} language={language} />}
-    </>
-  )
-}
+{!front && (
+  <>
+    {error !== undefined && (
+      <p class="ew-error-code">
+        <span>{t('error.code')}</span> <code>{error.code}</code>
+      </p>
+    )}
+    <Default />
+    {badge !== undefined && (
+      <p class="ew-stability">
+        <a
+          class:list={['ew-stability__badge', `ew-stability__badge--${badge.level}`]}
+          href={chapter}
+          title={Texts.site.fill(
+            `stability.${badge.level}.title`,
+            { count: badge.unstable.length },
+            language,
+          )}
+        >
+          {t(`stability.${badge.level}`)}
+        </a>
+      </p>
+    )}
+    {mod !== undefined && <ModCard mod={mod} language={language} />}
+  </>
+)}

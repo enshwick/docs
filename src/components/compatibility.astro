@@ -16,7 +16,9 @@ const t = (key: string): string => Texts.site.get(key, language);
 const prefix = language.equals(Languages.site.root) ? '' : `/${language}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/u, '');
 const feature = (name: string): string =>
-  Texts.site.has(`compat.feature.${name}`, Languages.site.root) ? t(`compat.feature.${name}`) : name;
+  Texts.site.has(`compat.feature.${name}`, Languages.site.root)
+    ? t(`compat.feature.${name}`)
+    : name;
 const state = (off: ReadonlyArray<{ toString(): string }>): string =>
   off.length === 0
     ? t('compat.state.works')
@@ -26,11 +28,11 @@ const checked = platform[0]?.checked ?? [];
 const dated = checked.some((build) => build.checked !== undefined);
 ---
 
-{
-  checked.length > 0 && (
-    <>
-      <h2>{t('compat.platform')}</h2>
-      <div class="ew-table" tabindex="0"><table>
+{checked.length > 0 && (
+  <>
+    <h2>{t('compat.platform')}</h2>
+    <div class="ew-table" tabindex="0">
+      <table>
         <thead>
           <tr>
             <th>{t('compat.side')}</th>
@@ -45,31 +47,39 @@ const dated = checked.some((build) => build.checked !== undefined);
               <td>{t(`compat.side.${build.side.toString()}`)}</td>
               <td>{build.gameVersion?.toString() ?? ''}</td>
               <td>{state(build.off)}</td>
-              {dated && <td>{build.checked === undefined ? '' : day.format(new Date(build.checked.toString()))}</td>}
+              {dated && (
+                <td>
+                  {build.checked === undefined
+                    ? ''
+                    : day.format(new Date(build.checked.toString()))}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
-      </table></div>
-    </>
-  )
-}
+      </table>
+    </div>
+  </>
+)}
 
 <h2>{t('compat.mods')}</h2>
-<div class="ew-table" tabindex="0"><table>
-  <thead>
-    <tr>
-      <th>{t('compat.mod')}</th>
-      <th>{t('compat.mod-version')}</th>
-      <th>{t('compat.needs-api')}</th>
-      <th>{t('mod.needs')}</th>
-      <th>{t('compat.release')}</th>
-    </tr>
-  </thead>
-  <tbody>
-    {
-      mods.map((mod) => (
+<div class="ew-table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th>{t('compat.mod')}</th>
+        <th>{t('compat.mod-version')}</th>
+        <th>{t('compat.needs-api')}</th>
+        <th>{t('mod.needs')}</th>
+        <th>{t('compat.release')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {mods.map((mod) => (
         <tr>
-          <td>{mod.page ? <a href={`${base}${prefix}/mods/${mod.slug}/`}>{mod.name}</a> : mod.name}</td>
+          <td>
+            {mod.page ? <a href={`${base}${prefix}/mods/${mod.slug}/`}>{mod.name}</a> : mod.name}
+          </td>
           <td>{mod.version ?? ''}</td>
           <td>{mod.api ?? ''}</td>
           <td>{mod.needs === undefined ? '' : t(`mod.who.${mod.needs.toString()}`)}</td>
@@ -79,7 +89,7 @@ const dated = checked.some((build) => build.checked !== undefined);
             )}
           </td>
         </tr>
-      ))
-    }
-  </tbody>
-</table></div>
+      ))}
+    </tbody>
+  </table>
+</div>
