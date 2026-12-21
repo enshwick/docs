@@ -770,5 +770,21 @@
   "front.faq.languages.a": {
     "en": "Rust and Luau, or plain data files with no code. C and C++ work through the C header, and we test both. Other languages that can export C functions work the same way, but we do not test them.",
     "uk": "Rust і Luau або прості файли даних без коду. C і C++ працюють через заголовок C, і ми перевіряємо обидві мови. Інші мови, що вміють експортувати функції C, працюють так само, але ми їх не перевіряємо."
+  },
+  "front.ended.title": {
+    "en": "Enshwick is taking a long nap",
+    "uk": "Enshwick пішов у сплячку"
+  },
+  "front.ended.release": {
+    "en": "1.0 is done, and it's the last release for now. Enshwick was built with great care: a stable ABI, typed APIs generated from the game itself, and mods that keep working on patch day. Polish and engineering were the whole point.",
+    "uk": "Версія 1.0 готова, і поки що вона остання. Enshwick робився з великою увагою до деталей: стабільний ABI, типізоване API, згенероване з самої гри, і моди, які переживають оновлення гри. Якість та інженерна культура й були його головною фішкою."
+  },
+  "front.ended.demand": {
+    "en": "But right now I don't see enough demand to justify keeping a whole platform running, so I'm putting it to bed. If you need mods today, check out Kiln, EMF and ShroudForge: their authors are actively building them and they move fast. If enough people show up asking for Enshwick, I'll happily wake it up.",
+    "uk": "Але зараз я не бачу такого попиту, щоб тримати цілу платформу на ходу. Якщо моди потрібні вже сьогодні, зазирніть у Kiln, EMF і ShroudForge: їхні автори активно їх розвивають і рухаються швидко. Якщо знайдеться достатньо охочих, я з радістю розбуджу Enshwick."
+  },
+  "front.ended.license": {
+    "en": "Until then, the code is MIT: take it, fork it, build something cool on it. The repositories stay open.",
+    "uk": "А поки код під MIT: беріть, форкайте, будуйте на ньому щось класне. Репозиторії лишаються відкритими."
   }
 }

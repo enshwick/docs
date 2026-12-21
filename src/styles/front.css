@@ -126,6 +126,28 @@
   color: var(--color-muted);
 }
 
+/* The end-of-development notice: a framed note between the lead and the actions. */
+.ew-ended {
+  max-width: 36em;
+  margin-bottom: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--rule-hair) solid var(--color-line-strong);
+  background: var(--color-veil-deep);
+}
+
+.ew-ended h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-lead);
+}
+
+.ew-ended p {
+  margin: 0 0 var(--space-sm);
+}
+
+.ew-ended p:last-child {
+  margin-bottom: 0;
+}
+
 /* Buttons: web-native, softly rounded; the primary glows a little in the flame. */
 .ew-front .ew-button {
   display: inline-flex;

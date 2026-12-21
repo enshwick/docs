@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import linksData from '../../data/links.json' with { type: 'json' };
+import { Languages } from '../languages.ts';
 import { Links } from '../links.ts';
 import { ReleaseArchives } from '../release-archives.ts';
+import { Texts } from '../texts.ts';
 
 const archives = new ReleaseArchives({
   'enshwick/enshwick': { 'enshwick.zip': 'v1.0.0-alpha.12' },
@@ -61,6 +64,7 @@ describe('Links', () => {
         contributing: 'https://github.com/enshwick/.github/blob/main/CONTRIBUTING.md',
         contact: 'contact@enshwick.com',
         security: 'security@enshwick.com',
+        alternatives: [{ name: 'Kiln', url: 'https://github.com/frostdev-ops/kiln' }],
       },
       archives,
     );
@@ -69,4 +73,31 @@ describe('Links', () => {
       'https://github.com/enshwick/enshwick/releases/download/v1.0.0-alpha.12/enshwick.zip',
     );
   });
+
+  const site = new Links(linksData, archives);
+  const pieces = (text: string): Array<[string, string | undefined]> =>
+    site.withAlternatives(text).map((piece) => [piece.text, piece.url?.toString()]);
+
+  it('cuts a text at each alternative it names, in the text’s order, the name carrying its address', () => {
+    expect(pieces('Try ShroudForge, Kiln or EMF.')).toEqual([
+      ['Try ', undefined],
+      ['ShroudForge', 'https://github.com/bonsaibauer/shroudforge'],
+      [', ', undefined],
+      ['Kiln', 'https://github.com/frostdev-ops/kiln'],
+      [' or ', undefined],
+      ['EMF', 'https://github.com/matenm/emf-enshrouded'],
+      ['.', undefined],
+    ]);
+  });
+
+  it('refuses a text that leaves an alternative out', () => {
+    expect(() => site.withAlternatives('Try Kiln or EMF.')).toThrow(/ShroudForge/u);
+  });
+
+  it.each(Languages.site.all.map(({ code }) => code))(
+    'names every alternative in the notice in %s',
+    (code) => {
+      expect(() => site.withAlternatives(Texts.site.get('front.ended.demand', code))).not.toThrow();
+    },
+  );
 });

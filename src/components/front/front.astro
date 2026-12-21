@@ -68,6 +68,22 @@ const smallestMod = new Snippet(smallestModSource.trimEnd(), SnippetLanguage.Rus
       <div class="ew-hero__copy">
         <h1 id="ew-title">{t('front.title')}</h1>
         <p class="ew-hero__lead">{t('front.lead')}</p>
+        <aside class="ew-ended" aria-labelledby="ew-ended-title">
+          <h2 id="ew-ended-title">{t('front.ended.title')}</h2>
+          <p>{t('front.ended.release')}</p>
+          <p>
+            {Links.site
+              .withAlternatives(t('front.ended.demand'))
+              .map((piece) =>
+                piece.url === undefined ? (
+                  piece.text
+                ) : (
+                  <a href={piece.url.toString()}>{piece.text}</a>
+                ),
+              )}
+          </p>
+          <p>{t('front.ended.license')}</p>
+        </aside>
         <div class="ew-actions" data-nosnippet>
           <a class="ew-button ew-button--primary" href="#install">
             {t('front.install')}

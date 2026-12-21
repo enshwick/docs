@@ -72,6 +72,9 @@ export const Sources = n.object({
 /** A web address the site links to. */
 export class Address extends AnyString.subtype('docs.Address', /^https:\/\/[^\s]+$/u) {}
 
+/** Another mod framework for the game that the site recommends now that Enshwick's development has ended. */
+export const Alternative = n.object({ name: AnyString, url: Address });
+
 /** A mailbox the site names. */
 export class Mailbox extends AnyString.subtype('docs.Mailbox', /^[a-z0-9.-]+@[a-z0-9.-]+$/u) {
   /** The `mailto:` link, with a subject and a body when given. */
