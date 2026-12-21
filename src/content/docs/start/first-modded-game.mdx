@@ -1,6 +1,6 @@
 ---
 title: Your first modded game
-description: In about ten minutes, install Enshwick, start Enshrouded with the Game Rates mod and see it double the pieces a building recipe makes.
+description: In about ten minutes, install Enshwick, start Enshrouded with the Admin Tools mod, find it on the Mods screen and open its settings.
 type: tutorial
 sidebar:
   order: 1
@@ -9,28 +9,27 @@ sidebar:
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 In about ten minutes, you install Enshwick, start Enshrouded with it and see a
-mod change your world. You need Enshrouded from Steam and a program that opens
+mod load. You need Enshrouded from Steam and a program that opens
 ZIP files, such as Windows Explorer.
 
-The first mod is [Game Rates](/mods/game-rates/). With it, building recipes
-give twice as many pieces for the same cost. You see this in the crafting menu
-within a minute.
+The first mod is [Admin Tools](/mods/admin-tools/). It gives the admin of a
+world actions for players, chat, the world and characters. You see it load and
+open its settings within a minute.
 
 ## Get the files
 
 You need two archives. One holds Enshwick, the modding API and the loader that
-runs mods. The other holds Game Rates.
+runs mods. The other holds the release of Admin Tools built for Enshwick 1.0.
 
 :::caution
-Both are alphas, test releases before 1.0. Anything in them may change before
-1.0. Play on a new world, or [back up your worlds](/guides/back-up-saves/)
-first.
+Mods change your world. Play on a new world, or
+[back up your worlds](/guides/back-up-saves/) first.
 :::
 
 <Steps>
 
 1. Download [enshwick.zip](https://github.com/enshwick/enshwick/releases/latest/download/enshwick.zip) and
-   [enshwick-game-rates.zip](https://github.com/enshwick/mods/releases/latest/download/enshwick-game-rates.zip). Your browser saves them to your
+   [enshwick-admin-tools.zip](https://github.com/enshwick/mods/releases/latest/download/enshwick-admin-tools.zip). Your browser saves them to your
    Downloads folder.
 
 2. Open Steam and go to your library.
@@ -79,7 +78,7 @@ Enshwick.
 
 2. Wait for the main menu. It now has a **Mods** entry.
 
-3. Select **Mods**. The list shows every mod that loaded: here, Game Rates.
+3. Select **Mods**. The list shows every mod that loaded: here, Admin Tools.
 
 </Steps>
 
@@ -92,11 +91,10 @@ If the list is empty or **Mods** is missing, the log says why.
 
 1. Load a world you play, or start a new one.
 
-2. Open the crafting menu at a workbench. Find a building block recipe, such
-   as a wall.
+2. Open the **Mods** screen, select Admin Tools and press its gear.
 
-3. Look at how many pieces it makes. Game Rates doubles this number by
-   default.
+3. Look at its settings, such as the message every player reads when they
+   join. Each world keeps its own values.
 
 </Steps>
 
