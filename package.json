@@ -41,7 +41,7 @@
     "@astrojs/ts-content-mapper": "0.2.1",
     "@stylistic/eslint-plugin": "6.1.0",
     "@types/bun": "1.4.5",
-    "eslint-plugin-jsdoc": "65.8.6",
+    "eslint-plugin-jsdoc": "65.8.7",
     "lefthook": "2.3.3",
     "oxc-parser": "0.163.0",
     "oxfmt": "0.83.0",
