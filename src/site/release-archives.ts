@@ -5,7 +5,7 @@ import { GitRef, RepositoryName } from './types.ts';
 /**
  * The release each download link of the site points at. Pages link an archive as GitHub's
  * `releases/latest/download/<archive>`, which skips prereleases; the build pins every such link to
- * the release `tools/fetch.ts` picked, so before 1.0 it reaches the newest alpha.
+ * the release `tools/fetch.ts` picked, the newest one that carries the archive.
  */
 export class ReleaseArchives {
   private static readonly schema = n.record(RepositoryName, n.record(AnyString, GitRef));

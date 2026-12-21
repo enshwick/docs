@@ -13,7 +13,7 @@ interface MarkdownNode {
 /**
  * Pins the tag of every install and dependency line in a page's code, `--tag v<version>` or
  * `tag = "v<version>"` on a line naming a repository's GitHub address, to that repository's newest
- * release, so a page written for one alpha installs the newest. A placeholder such as
+ * release, so a page written for one release installs the newest. A placeholder such as
  * `v1.0.0-alpha.N` stays.
  */
 export class ReleaseTags {
